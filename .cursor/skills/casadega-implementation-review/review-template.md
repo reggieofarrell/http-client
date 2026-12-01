@@ -1,22 +1,13 @@
 # Implementation review
 
-## Scope and baseline
+## Verdict and reviewed revision
 
-## Verdict
-
-`approve`, `changes-requested`, or `blocked`
+Record the scope, revision, and disposition.
 
 ## Findings
 
-For each finding record a stable ID, severity, exact location, evidence, impact, and closure
-condition.
+For each finding record severity, location, evidence, impact, and what would close it.
 
-## Acceptance-criteria audit
+## Verification and limits
 
-## Mutation checks
-
-## Commands executed
-
-## Not verified
-
-## Working-tree integrity
+List independent probes, reused gate evidence, and anything that remains unverified.

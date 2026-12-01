@@ -1,7 +1,7 @@
 {
   // Inherit strict, runtime-independent TypeScript safeguards plus the
   // bundler-oriented module-resolution defaults maintained by shared tooling.
-  "extends": "@casadega-development/ts-repo-tooling/tsconfig/bundler.json",
+  "extends": "@casadega-development/repo-tooling/tsconfig/bundler.json",
   "compilerOptions": {
     // Publish ES2020 syntax so existing Node and browser consumers retain the
     // runtime floor supported by the current package major.

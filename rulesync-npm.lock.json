@@ -1,30 +1,30 @@
 {
   "lockfileVersion": 1,
   "sources": {
-    "@casadega-development/ts-repo-tooling": {
-      "registry": "https://npm.pkg.github.com",
-      "requestedVersion": "0.9.0",
-      "resolvedVersion": "0.9.0",
-      "integrity": "sha512-29Vh9K0lGZNooibuiNTNECKvGhtPp0Y/A9PHeJ/fY/aS2VTBg0Fv+Vf+sDsVvXRknEoknqH/3LrELccTQzOlJQ==",
-      "resolvedAt": "2026-10-29T17:29:39.635Z",
+    "@casadega-development/repo-tooling": {
+      "registry": "https://packages.casadega.dev",
+      "requestedVersion": "0.17.0",
+      "resolvedVersion": "0.17.0",
+      "integrity": "sha512-pY0WjBypFimHHQ3oZJ6xGMaR13ZcPsrALdwaar+Bv2S8AQWzKoj1b6ybRw4zhkuiAOg2su4LpujqiKZUxSBIJw==",
+      "resolvedAt": "2026-12-01T18:28:02.905Z",
       "skills": {
         "casadega-plan-execution": {
-          "integrity": "sha256-50aa479271b4cd70f7ee27c13854396546b7f3c39b4b872aa85b4b527a0643ba"
+          "integrity": "sha256-93172d1398fcd5c8921f8604d7bf056516405cea5137c0657f06198e40f33067"
         },
         "casadega-implementation-planning": {
-          "integrity": "sha256-3b7f2a1bc2ea486d848c44b428e26bf499edfd4bf339bbf761d1859dbf378664"
+          "integrity": "sha256-c04b5dc9fc8879eaaa0a1f162c75a1f58100096a15d2de769f44ac6ea2d99b0d"
         },
         "casadega-implementation-review": {
-          "integrity": "sha256-836f8303c30b689f3637382cce845fa16784230bc004b1facad80ee83bc8b021"
+          "integrity": "sha256-2b1a5025a6ec32e95fe3e19f1a4eabbeafa8a3102e7aed3a647158229b92c312"
         },
         "casadega-create-branch": {
           "integrity": "sha256-3b591ff8c4113f6e2b69558c0920d380f46ac28d836b6be450af24ec4383f669"
         },
         "casadega-dependency-upgrade": {
-          "integrity": "sha256-3094b8fc72de3c511f28ac45f7801a8252d6672e4d558617acaa5683ed0e0ab2"
+          "integrity": "sha256-ef6a9bdb2b636c9fe0a01cbb636dc57cea783cf9175e028fe539522643384513"
         },
         "casadega-fix-sonarqube-issues": {
-          "integrity": "sha256-e77c7b1660f88ac52e74b7a7b9eaeb82efea78581625ae7ebf72ad7f408cc8e3"
+          "integrity": "sha256-ac39c386ab8412c26f25249d512e977524b40803b7f43c876995806f961008a3"
         },
         "casadega-maintain-public-api": {
           "integrity": "sha256-9e5257b916dfd22175ee5c657895927b436d0d818cc5ce7db4e71abde3d9ef8d"
@@ -33,7 +33,7 @@
           "integrity": "sha256-8cdd35e0908b45bdc55c57e0eaedec0b2f3e734838b1f17a8c99d89705780bb6"
         },
         "casadega-review-rules-compliance": {
-          "integrity": "sha256-88a5186e7616f74e03eb7f6483a7d8dbd823f7ce8d20cb6a661dd6bb77301199"
+          "integrity": "sha256-29a01408ceee8b2023079bd261cbef8e7051b81fbddf9e74ebb57ac23a32b59f"
         },
         "casadega-rulesync-upgrade-review": {
           "integrity": "sha256-feb42f8bbe7eb8852313c8785bfa31cda60c719a995d0fb4fd9540f371c784a6"
@@ -42,7 +42,7 @@
           "integrity": "sha256-3b6f3970c8e93aa8aa18ba7a4edc2f7c7320a9ff0504118d16f13e1e1db27e49"
         },
         "casadega-unit-testing": {
-          "integrity": "sha256-50d80f86db20ff8a189391443ae16a3b1f84132d4d2fe20c560a021c861271dc"
+          "integrity": "sha256-a4ae4064359269162186e0c1845f795b025ea6aaf773c64942535ccee91facd8"
         }
       },
       "rules": {
@@ -62,25 +62,25 @@
           "integrity": "sha256-60daca1423a2293db6e6e0e4476dd20a0231df82ff72b1a8c76b1235a8024e3e"
         },
         "casadega-quality-gates": {
-          "integrity": "sha256-155663eb1943311d4935da8c477ac89a94efe58b9d27345f88dedc7bb57be143"
+          "integrity": "sha256-ff4f0f2557b398f3c7991ced4b0865847202bca7a9e3fb08e2b397ba398e69ff"
         },
         "casadega-rulesync-managed-config": {
           "integrity": "sha256-384539bcbf941dd6a0cdbf0a2e64bbca9a7aa3b4d3c9005909b8bb7d250f8d8e"
         },
         "casadega-sonarqube-safety": {
-          "integrity": "sha256-955f7c93ba42d1faee232242c42452bfc7d7ca5e5dcca2a25f562c1c1e896966"
+          "integrity": "sha256-088fa1235b9117ec32696c40f4c52cce47eb71d87fff3b7d3c77c36a3eba79ea"
         },
         "casadega-source-verified-working-mode": {
-          "integrity": "sha256-2ac44ff451aa27fd3694ded5258decfca536d27fb43e956d65259ec92b9df91e"
+          "integrity": "sha256-dbfc2e2533e1098daeb2d36132b137d6a72387d720a6a263fe9f77c72d6ad771"
         },
         "casadega-test-falsification": {
-          "integrity": "sha256-24dfed9a96f9a1f0bb9ef34051832f0de0c94c1fb8c5e45744fd714e40be16b6"
+          "integrity": "sha256-c53ea998cbdac6e1a8cd17804258450f23a59da1827bb09fa0e51d75f75a7c0a"
         },
         "casadega-testing-documentation-sync": {
-          "integrity": "sha256-fdb968d888838151ca95135361ccee40cf42563adb03bd50e64331d00e7db0dc"
+          "integrity": "sha256-3a3b2d65cc68610e97c7958837a3cad14e056ac24e85df158ebcf14772dea888"
         },
         "casadega-testing-quality": {
-          "integrity": "sha256-c40e94a20f3140964ad57363d5fa48d05e512fa3db6653391b9ff433322d64b6"
+          "integrity": "sha256-4ebe109841ad86507ebaa222704701f049243cb07ee7b019d9de62b4f1cff31f"
         },
         "casadega-typescript-quality": {
           "integrity": "sha256-1e993aceb85cf1168bfa8fd37acaf6e8f487fd387ecde18238672331991ad051"

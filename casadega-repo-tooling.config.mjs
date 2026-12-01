@@ -1,4 +1,4 @@
-import { defineConfig } from '@casadega-development/ts-repo-tooling';
+import { defineConfig } from '@casadega-development/repo-tooling';
 
 /**
  * Binds the shared Casadega quality tooling to this npm-based published library.

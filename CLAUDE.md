@@ -101,7 +101,7 @@ it that way (see "Working mode" below).
   `CHANGELOG.md` generation via `commit-and-tag-version` (config: `.versionrc.json`).
 - **Agent config:** project-specific rules, the `write-tests` skill, and coding-agent hooks are
   authored under `.rulesync/`; broadly reusable rules and skills come from the exact installed
-  `@casadega-development/ts-repo-tooling` release. RuleSync generates both sources to Cursor,
+  `@casadega-development/repo-tooling` release. RuleSync generates both sources to Cursor,
   Claude Code, Codex CLI, and the `AGENTS.md` standard. Skills (not commands) provide the one
   workflow format all three agents understand. Never hand-edit `.cursor/`, `.claude/`, `.agents/`,
   `.codex/`, `AGENTS.md`, or `CLAUDE.md` — `npm run rules:check` fails on drift.

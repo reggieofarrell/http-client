@@ -2,8 +2,8 @@ import {
   createEslintConfig,
   createSonarEslintConfig,
   eslintPrettierConfig,
-} from '@casadega-development/ts-repo-tooling/eslint';
-import { loadSonarRuleSet } from '@casadega-development/ts-repo-tooling/sonar';
+} from '@casadega-development/repo-tooling/eslint';
+import { loadSonarRuleSet } from '@casadega-development/repo-tooling/sonar';
 import { defineConfig } from 'eslint/config';
 
 /**

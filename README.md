@@ -167,9 +167,8 @@ Follow [docs/development/releasing.md](docs/development/releasing.md) and the ge
 `casadega-release-npm-library` skill for the full preview, approval, verification, and recovery
 procedure.
 
-The development toolchain consumes a private GitHub Package. See
-[docs/development/private-packages.md](docs/development/private-packages.md) for local npm and
-macOS Keychain setup plus the required Actions secret.
+The development toolchain consumes shared tooling from the public Casadega mirror. See
+[shared tooling packages](docs/development/private-packages.md).
 
 ## License
 

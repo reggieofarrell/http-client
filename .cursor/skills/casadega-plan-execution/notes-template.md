@@ -1,21 +1,12 @@
-# Implementation notes
+# Implementation handoff notes
 
-## Status and baseline
+Use the existing plan or PR when it can carry these notes.
 
-## Decisions and ambiguities resolved
+## Outcome and material deviations
 
-## Deviations from the plan
+Record what changed, decisions the next reader needs, and any departure from the plan.
 
-## Files changed and ownership
+## Verification and open work
 
-## Edge cases and traps handled
-
-## Tests and falsification evidence
-
-## Verification results
-
-## Could not verify
-
-## Self-review findings and dispositions
-
-## Ready-for-review checklist
+Link check results to the verified revision. Include focused test and falsification evidence, along
+with failed, unavailable, or pending checks and any unresolved review or acceptance items.

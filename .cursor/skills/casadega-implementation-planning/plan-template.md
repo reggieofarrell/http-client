@@ -1,41 +1,20 @@
-# Implementation plan
+# Implementation handoff
 
-## Baseline and objective
+## Starting point and scope
 
-- Baseline commit:
-- User objective:
-- In scope:
-- Explicitly out of scope:
+Record the baseline, objective, and any limits the next implementer needs.
 
-## Verified current behavior
+## Decisions and affected contracts
 
-List evidence-backed facts with stable identifiers and exact source or command evidence.
+Record verified behavior, relevant dependencies, invariants, and unresolved decisions. Add evidence
+where it informs a choice.
 
-## Decisions and invariants
+## Implementation and acceptance
 
-Record settled choices, compatibility requirements, ownership boundaries, and prohibited approaches.
+Outline the work and observable outcomes. Include ordering or ownership only where it matters.
 
-## Affected surfaces
+## Verification and handoff
 
-Enumerate files and responsibilities across implementation, tests, documentation, configuration,
-generated output, workflows, packaging, and infrastructure.
-
-## Implementation design
-
-Describe exact contract changes, control flow, types, error behavior, cleanup, and migration.
-Include only code fragments whose spelling materially constrains correctness.
-
-## Test design and falsification
-
-Map each behavior and risk to a test layer, expected assertion, temporary mutation, and focused
-command.
-
-## Verification
-
-List focused commands, the complete gate, expected results, and external checks that cannot run
-locally.
-
-## Handoff and cleanup
-
-Define branch ownership, implementer notes, independent review, temporary artifact cleanup, and the
-observable definition of done.
+List focused checks and the test behavior to falsify. Note any required gate, independent review,
+external prerequisite, or cleanup that the next implementer owns. Distinguish completed evidence
+from commands still to run.

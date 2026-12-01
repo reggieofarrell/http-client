@@ -1,22 +1,23 @@
 ---
 name: casadega-implementation-review
-description: Independently review a plan-backed implementation, verify claims and gates instead of trusting implementer notes, mutation-test critical coverage, and produce an actionable report.
+description: Independently verify a plan-backed implementation against its acceptance criteria and report actionable findings.
 ---
 # Review a plan-backed implementation
 
-Read the plan, diff, tests, canonical rules, and [review-template.md](review-template.md). Treat the
-implementer's notes as claims that identify where to investigate, never as evidence.
+Compare the plan and diff. Verify the acceptance claims that matter against source or directly
+observable results. Treat the implementer's narrative as a lead. Evaluate deviations on their merits
+and check for plausible missed consumers and failure modes.
 
-- Re-run the complete planned gate on the committed tree and capture the actual chain result. A
-  short-circuited later leg is unrun, not passing.
-- Read the source diff and verify every load-bearing acceptance claim against exact files and lines.
-- Re-run narrow reversible mutations for the highest-risk regression tests. Prefer mutations that
-  fail only the intended test; broad failures provide weaker discrimination.
-- Probe surfaces the plan may have omitted, including sibling types, alternate entrypoints,
-  concurrency, cleanup, serialization, packaging, docs, and supported-runtime combinations.
-- Evaluate deviations from the plan on their merits. The implementation may correctly reject a
-  mistaken prescription; document why rather than forcing it back.
+Reuse trustworthy gate results under the shared quality-gates rule. Check the tested revision or
+tree, command, applicable environment, and completed result. Rerun the affected checks when the
+evidence is missing, no longer applies, or gives a concrete reason for doubt. Run a complete gate
+when the applicable boundary requires it and matching evidence is unavailable.
 
-Do not fix findings during an independent review except for temporary probes and mutations that are
-fully reverted. Produce findings with stable IDs, severity, exact evidence, impact, and what closes
-them. Use [review-template.md](review-template.md) and state whether the tree remained unchanged.
+Use independent focused probes where they can expose a meaningful defect. Repeat an existing
+negative control if its evidence is weak or a consequential behavior still needs independent proof.
+A test added or materially strengthened during authorized follow-up work follows the shared
+test-falsification rule.
+
+Keep an independent review read-only apart from temporary, fully reverted probes. Report confirmed
+findings first with severity, location, evidence, impact, and what would close them. Use
+[review-template.md](review-template.md) where a durable report is useful.
