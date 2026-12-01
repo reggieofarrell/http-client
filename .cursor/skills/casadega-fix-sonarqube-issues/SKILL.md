@@ -1,6 +1,6 @@
 ---
 name: casadega-fix-sonarqube-issues
-description: Investigate and fix SonarQube findings in a repository that uses Casadega TypeScript Repo Tooling. Use for local Sonar precheck failures, quality-gate issues, duplicated code, security hotspots, or host/token diagnostics. Do not use for ordinary lint errors without a Sonar finding.
+description: Investigate and fix SonarQube findings in a repository that uses Casadega Repo Tooling. Use for local Sonar precheck failures, quality-gate issues, duplicated code, security hotspots, or host/token diagnostics. Do not use for ordinary lint errors without a Sonar finding.
 ---
 # Fix SonarQube issues
 
@@ -102,8 +102,8 @@ transition an issue without the user's explicit authorization.
 
 ## Verify and hand off
 
-Run targeted tests and static checks, then rerun the same TypeScript Repo Tooling command that
-reproduced the finding. Finish with the repository's full quality command when proportionate.
+Run targeted tests and static checks, then rerun the same Repo Tooling command that reproduced the
+finding. Finish with the repository's full quality command when proportionate.
 
 Do not query the server again to prove an unpushed source fix: existing-analysis results remain
 stale until a new CI scan completes. Report fixed findings, verification, unavailable prerequisites,

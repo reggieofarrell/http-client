@@ -18,8 +18,8 @@ deletions.
 - Check whether new utilities, components, hooks, services, configuration, mocks, or fixtures
   duplicate an existing owner.
 - Verify generated-source drift through the repository's RuleSync check.
-- Run narrow architecture and policy checks relevant to the diff. Run the complete gate only when
-  requested or when this review is the final merge-readiness audit.
+- Run narrow architecture and policy checks relevant to the diff. Use the shared quality-gates rule
+  to determine whether a complete gate is needed or an existing result covers it.
 
 Report confirmed violations first with severity, exact location, canonical rule, evidence, impact,
 and a concrete correction. Separate suggestions and uncertainty. List checks actually run and

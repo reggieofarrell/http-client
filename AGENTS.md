@@ -101,7 +101,7 @@ it that way (see "Working mode" below).
   `CHANGELOG.md` generation via `commit-and-tag-version` (config: `.versionrc.json`).
 - **Agent config:** project-specific rules, the `write-tests` skill, and coding-agent hooks are
   authored under `.rulesync/`; broadly reusable rules and skills come from the exact installed
-  `@casadega-development/ts-repo-tooling` release. RuleSync generates both sources to Cursor,
+  `@casadega-development/repo-tooling` release. RuleSync generates both sources to Cursor,
   Claude Code, Codex CLI, and the `AGENTS.md` standard. Skills (not commands) provide the one
   workflow format all three agents understand. Never hand-edit `.cursor/`, `.claude/`, `.agents/`,
   `.codex/`, `AGENTS.md`, or `CLAUDE.md` — `npm run rules:check` fails on drift.
@@ -316,10 +316,21 @@ change.
 - Hooks may skip redundant non-security work only through a tested, fail-closed proof that the
   outgoing change was already verified. Ambiguous history, new commits, hand-resolved conflicts, and
   malformed input run the normal gates.
+- When configuring a shared tooling command, read the installed package's
+  `docs/configured-workflows.md` and README for the pinned version. Follow the indexed
+  `casadega-repo-tooling-config` rule when the project selects it.
 - Directly invoked hook files must retain executable mode. Keep the repository's hook-permission
   canary and its tests when changing agent or Git-hook configuration.
-- Run and report the repository's current complete gate before handoff when the change is intended
-  to be merge-ready. Read the command from current configuration rather than memorizing it here.
+- In Husky-managed repositories, use the configured hook-activation check before the first commit or
+  push from a worktree. Repair a missing installation through the repository's setup command before
+  relying on the local gates.
+- During implementation and for a local handoff, run checks that exercise the changed behavior or
+  artifact. Reserve the repository's complete gate for an explicitly requested check or a boundary
+  where the repository requires it, such as merge readiness, push, or release.
+- Use an existing hook or CI result for that boundary when it covers the same revision or verified
+  tree, the current command, and the relevant environment and inputs. Check that every required step
+  completed successfully. Rerun affected checks when that evidence is missing or no longer applies.
+  Identify pending, skipped, and unavailable checks separately.
 
 # RuleSync-managed agent configuration
 
@@ -366,48 +377,42 @@ change.
 - Preserve exit status `0` for success, `1` for blocking failures, and `2` only for unavailable
   external prerequisites. A quality failure, invalid token, malformed configuration, or scanner
   failure must never be converted into a skip.
-- Pin TypeScript Repo Tooling and shared RuleSync inputs to reviewed versions or lock revisions.
-  Adopt changes explicitly instead of consuming a floating branch in protected quality gates.
+- Pin Repo Tooling and shared RuleSync inputs to reviewed versions or lock revisions. Adopt changes
+  explicitly instead of consuming a floating branch in protected quality gates.
 
 # Complete and source-verified work
 
-- Before changing a contract, search for every producer, consumer, sibling variant, generated copy,
-  test, document, configuration surface, workflow, and infrastructure reference that may depend on
-  it. A green implementation is still incomplete when an affected surface was never considered.
+- Before changing a contract, identify what could depend on it. Trace the relevant producers,
+  consumers, alternate entry points, tests, docs, generated output, configuration, workflows, and
+  infrastructure. Expand the search as evidence warrants. A category with no plausible dependency
+  needs no separate search or written disposition.
 - Verify claims against current source, configuration, command output, or an authoritative external
-  source. Tickets, comments, earlier turns, and summaries are investigation leads rather than proof.
-- For non-trivial reviews and migrations, try to refute each conclusion. Confirm behavioral claims
-  with a focused executable probe or test when the repository can do so safely.
-- Report only checks that actually ran successfully on the current change. Distinguish focused
-  verification from the repository's complete gate and identify skipped or unavailable checks.
-- Before handoff, search for missed consumers, malformed or boundary inputs, concurrency and cleanup
-  risks, weak assertions, and stale generated output. Resolve every in-scope gap that can be closed
-  locally instead of presenting it as a caveat.
-- Honor an explicitly narrow request, but do not silently narrow verification or omit required
-  contract updates merely because the request was brief.
+  source. Tickets, comments, earlier turns, and summaries are leads for investigation.
+- For reviews and migrations, challenge the claims that matter to correctness. Use a focused
+  executable probe where it can resolve uncertainty and can run safely.
+- Before handoff, review the diff for missed dependencies and applicable failure modes, including
+  boundary inputs, concurrency, cleanup, and generated output. Resolve in-scope gaps and report any
+  verification limits. Apply the shared quality-gates rule to decide when complete checks are
+  required.
 
 # Test falsification and assertion strength
 
-- A test added for a bug, guard, rejection path, or behavior-preserving refactor is not proven by a
-  green run alone. Temporarily reintroduce the smallest local source mutation that recreates the
-  claimed defect, run the narrow test, confirm it fails for the expected reason, and restore the
-  correct implementation before handoff.
-- Use one mutation for each independent behavior claimed as regression coverage. A single red run
-  for a file does not prove unrelated branches, guards, or accumulators in that file.
-- If the test remains green while the defect is present, rewrite or remove it. When a test cannot
-  reasonably discriminate a defect, describe it as contract or invariant coverage rather than
-  claiming it as regression coverage.
-- Prefer assertions that pin the complete expected public value. Negated substring assertions such
-  as `not.toContain(secret)` or `not.toMatch(pattern)` can stay green when output leaks, truncates,
-  or mangles part of the forbidden value. When the contract is genuinely absence, bound the result
-  with an exact positive assertion or a structural check that proves the intended output.
-- Make test inputs isolate the behavior under examination. Even an exact assertion is vacuous when
-  an unrelated field, suffix, timestamp, or identifier can distinguish the result while the target
-  behavior is broken. Hold every other result-affecting input constant.
-- Keep mutations local and reversible. Never falsify a test by changing production data, remote
-  services, credentials, shared infrastructure, or committed history.
-- Report the mutation and narrow command used to observe the expected failure. Do not leave the
-  temporary mutation in the working tree.
+- For every new or materially strengthened behavioral test, use a negative control. Run the focused
+  test against the original bug, or temporarily break the smallest piece of behavior the test
+  protects. Confirm it fails for the expected reason, restore the correct code, and verify that the
+  focused test passes.
+- One intentional break can cover several assertions that protect the same behavior. When several
+  tests claim to catch that defect, verify that each fails for the expected reason. Use separate
+  breaks for independent behaviors.
+- If the test passes while the behavior is broken, strengthen the test and repeat the check. Report
+  any negative control that could not be run and leave the claim unverified.
+- Prefer exact public values and structural assertions. A partial or negated substring match can
+  miss truncation, corruption, or partial disclosure. Hold unrelated inputs constant so only the
+  behavior under test can explain the result.
+- Keep mutations local and reversible. Preserve unrelated work and avoid production data, remote
+  services, credentials, shared infrastructure, and committed history.
+- Record the intentional break and the focused command in the existing verification summary. This is
+  part of the test evidence and needs no separate report.
 
 # Testing documentation synchronization
 
@@ -419,6 +424,14 @@ Review the human testing guide, relevant agent testing skills and rules, package
 Git hooks, coverage configuration, and any test-layer routing table. Confirm paths, filenames,
 exports, environment selectors, mode tags, cleanup ownership, and command names against source
 instead of copying stale prose.
+
+When suites move or change names, verify the new paths across the tools the repository uses:
+
+- Confirm runner discovery for the affected suites, including any separate integration or emulator
+  mode.
+- Verify that TypeScript, lint, and dead-code analysis include the moved test files and helpers.
+- Confirm that SonarQube or the repository's analyzer classifies the files as tests. Check that
+  coverage still measures the intended production code and applies the existing thresholds.
 
 Update canonical RuleSync sources and regenerate tool-native output. Do not patch generated agent
 files. A repository may keep a local companion rule listing its exact documentation and helper
@@ -434,9 +447,8 @@ paths; this shared rule owns the synchronization principle rather than project t
 - Run relevant existing tests before changing their expectations. Presume an existing failure is a
   regression until a requested behavior change justifies the new expectation. Report each changed
   expectation with its old and new values and the request or contract authorizing the change.
-- For bug fixes, first observe the narrow regression test fail against the unfixed behavior. For new
-  behavior, falsify the important assertions with a reversible local source mutation as required by
-  casadega-test-falsification. A green test derived only from newly written code is not an oracle.
+- Follow casadega-test-falsification for new and materially strengthened behavioral tests. Verify
+  the focused test fails against the targeted defect and passes after restoring the correct code.
 
 - Test observable behavior, public contracts, failure modes, boundary values, and cleanup. A test
   that merely executes code, snapshots implementation detail, or calls a private helper cannot prove
@@ -453,8 +465,18 @@ paths; this shared rule owns the synchronization principle rather than project t
   test that owns them. Do not use arbitrary sleeps, production services, or order-dependent state.
 - Do not delete, skip, weaken, or broadly mock meaningful tests merely to make the suite pass.
   Resolve ambiguous competing contracts with the user.
-- Preserve coverage ratchets and follow the shared casadega-test-falsification rule for regression,
-  guard, rejection, and behavior-preserving-refactor tests.
+- Preserve coverage ratchets. Use the shared quality-gates rule to choose the checks for the current
+  handoff.
+
+## Frontend coverage
+
+- Default to Playwright functional tests for user-facing React behavior. Use contract-backed mocks
+  for remote dependencies when the journey can be verified locally.
+- Keep focused unit tests for frontend logic such as reducers, query behavior, and subscription
+  lifecycles.
+- Reserve isolated React component tests for substantial interaction contracts the component owns
+  that benefit from focused coverage. Skip dedicated tests for presentation-only components and
+  cover each assertion at its owning layer.
 
 # TypeScript quality
 

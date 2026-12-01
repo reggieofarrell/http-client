@@ -1,24 +1,18 @@
 ---
 name: casadega-plan-execution
-description: Execute a durable implementation plan completely, record deviations and evidence as work happens, falsify regression tests, and prepare the result for independent review.
+description: Carry out a durable implementation plan and preserve the decisions and verification needed for its handoff.
 ---
 # Execute an implementation plan
 
-Read the plan, repository rules, and [notes-template.md](notes-template.md) completely. Work on the
-branch named by the plan; if its baseline moved, rebase or update only with appropriate authority
-and reverify every affected location.
+Read the plan and applicable repository rules. Confirm the baseline and recheck contracts affected
+by any intervening changes. Preserve settled decisions and invariants. Record material deviations
+and their evidence in the existing handoff or PR as they arise. Get approval when a change goes
+beyond the authorized scope or requires a consequential decision the user has yet to make.
 
-- Treat settled decisions, invariants, traps, and anti-instructions as binding. Record a necessary
-  deviation when it is chosen, including evidence and consequences; never silently improvise.
-- Maintain notes during implementation rather than reconstructing rationale afterward.
-- Implement every affected producer, consumer, sibling, test, document, generated artifact, and
-  configuration surface enumerated by the plan.
-- Falsify each regression test with a narrow reversible mutation and restore only that mutation.
-  Never use a whole-file restore that could erase unrelated work.
-- Run every focused and complete gate named by the plan. Record actual results and identify
-  short-circuited or unavailable legs rather than presenting them as passing.
-- Perform a refute-first self-review against acceptance criteria and source. Dispose every finding
-  as fixed, demonstrated not to be a defect, or explicitly deferred with a durable reference.
+Use the shared test-falsification rule for new and strengthened tests. Run focused checks as each
+part settles and use the shared quality-gates rule for complete verification. Reuse matching gate
+evidence and identify checks that failed, were skipped, or remain pending.
 
-Prepare the implementation, notes, tests, and plan for an independent reviewer. Do not write the
-reviewer's report on the reviewer's behalf.
+Review the diff against the acceptance criteria. Use [notes-template.md](notes-template.md) if a
+separate handoff is needed. Prepare evidence for independent review only when required by the
+repository, requested by the user, or justified by the consequences of the change.

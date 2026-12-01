@@ -18,8 +18,8 @@ repository cooldown policy before changing manifests.
   it.
 - Update source, tests, docs, examples, and locks for actual behavior changes. Do not create churn
   for irrelevant release-note entries.
-- Run focused compatibility tests first, then the repository's canonical complete gate. Report the
-  installed version and any supported runtime, peer, or API change.
+- Run focused compatibility checks and apply the shared quality-gates rule for complete
+  verification. Report the installed version and any supported runtime, peer, or API change.
 
 Treat patch labels as hints rather than proof of compatibility; maintainers sometimes ship omitted
 or breaking behavior in patch releases.

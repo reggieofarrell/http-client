@@ -1,4 +1,4 @@
-import sharedPrettierConfig from '@casadega-development/ts-repo-tooling/prettier';
+import sharedPrettierConfig from '@casadega-development/repo-tooling/prettier';
 
 /**
  * Extends the shared formatting baseline while preserving the library's

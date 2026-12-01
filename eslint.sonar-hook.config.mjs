@@ -1,5 +1,5 @@
-import { createSonarHookEslintConfig } from '@casadega-development/ts-repo-tooling/eslint';
-import { loadSonarRuleSet } from '@casadega-development/ts-repo-tooling/sonar';
+import { createSonarHookEslintConfig } from '@casadega-development/repo-tooling/eslint';
+import { loadSonarRuleSet } from '@casadega-development/repo-tooling/sonar';
 
 /**
  * Generated server-aligned rule profile shared with the complete ESLint gate.

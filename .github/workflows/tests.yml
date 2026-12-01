@@ -26,8 +26,6 @@ permissions:
 
 # Keep the CI-only GitHub Packages auth placeholder separate from developers'
 # user-level npm credentials.
-env:
-  NPM_CONFIG_USERCONFIG: ${{ github.workspace }}/.github/npmrc
 
 jobs:
   lint:
@@ -43,8 +41,6 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - name: Install dependencies
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.CASADEGA_PACKAGES_TOKEN }}
         run: npm ci
       - name: Format check
         # eslint extends eslint-config-prettier (formatting rules disabled), so `npm run lint`
@@ -53,8 +49,6 @@ jobs:
       - name: Lint
         run: npm run lint
       - name: Restore locked shared RuleSync policy
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.CASADEGA_PACKAGES_TOKEN }}
         run: npm run rules:install
       - name: Validate Sonar baseline
         # Shared tooling validates the committed server identity and generated
@@ -89,8 +83,6 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - name: Install dependencies
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.CASADEGA_PACKAGES_TOKEN }}
         run: npm ci
       - name: Type-check
         run: npm run test:types
@@ -108,8 +100,6 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - name: Install dependencies
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.CASADEGA_PACKAGES_TOKEN }}
         run: npm ci
       - name: Run tests with coverage
         # jest.config.js coverageThreshold enforces the gate; a coverage regression fails this step.
@@ -135,8 +125,6 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - name: Install root dependencies
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.CASADEGA_PACKAGES_TOKEN }}
         run: npm ci
       - name: Install docs site dependencies
         run: npm --prefix website ci
@@ -163,7 +151,6 @@ jobs:
     # Adopt future releases through a reviewed immutable SHA update.
     uses: Casadega-Development/action-workflows/.github/workflows/sonar-scan.yml@4779d64bef299ba4bee7b6dc4b829cf05d617d37 # v1.0.1
     secrets:
-      NODE_AUTH_TOKEN: ${{ secrets.CASADEGA_PACKAGES_TOKEN }}
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     with:
       prerequisite-result: ${{ needs.test.result }}
@@ -191,8 +178,6 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - name: Install dependencies
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.CASADEGA_PACKAGES_TOKEN }}
         run: npm ci
       - name: Build
         run: npm run build
@@ -212,8 +197,6 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - name: Install dependencies
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.CASADEGA_PACKAGES_TOKEN }}
         run: npm ci
       # --omit=dev keeps this meaningful: http-client ships exactly one runtime dependency
       # (xior), so this stays a real signal instead of devDependency noise.
